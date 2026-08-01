@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#10B981" />
+<meta name="description" content="小账本 —— 极简好用的记账 App，收支一目了然，分类统计，支持离线，数据只存本地。" />
+<title>小账本 · 极简记账</title>
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icons/icon.svg" />
+<link rel="apple-touch-icon" href="/icons/icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="小账本" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="wrap"><main id="app"></main></div>
+
+<nav class="tabbar">
+  <a data-t="records" href="#records" onclick="__route('records')"><span class="ti">📒</span><span class="tl">明细</span></a>
+  <a class="addbtn" href="#add" onclick="__route('add');return false">＋</a>
+  <a data-t="stats" href="#stats" onclick="__route('stats')"><span class="ti">📊</span><span class="tl">统计</span></a>
+  <a data-t="me" href="#me" onclick="__route('me')"><span class="ti">👤</span><span class="tl">我的</span></a>
+</nav>
+
+<script src="/data/i18n.js"></script>
+<script src="/data/categories.js"></script>
+<script src="/data/store.js"></script>
+<script src="/payment.js"></script>
+<script src="/app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function(){}); });
+  }
+</script>
+</body>
+</html>
